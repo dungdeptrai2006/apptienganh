@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus IELTS Matrix - Hardcore Mode</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="sysAlert" class="custom-alert">
+        <div id="alertTitle" class="alert-title">HỆ THỐNG</div>
+        <div id="alertMsg" class="alert-msg">Nội dung...</div>
+    </div>
+
+    <div id="main-game-layout" class="main-layout" style="display: none;">
+        
+        <div class="sidebar">
+            <div>
+                <div class="brand-logo">NEXUS MATRIX</div>
+                <div class="nav-menu" id="sideNav">
+                    <div class="nav-item active" id="btn-tab-study" onclick="switchTab('study-tab', this)">🚀 Đang Chơi</div>
+                    <div class="nav-item" onclick="switchTab('shop-tab', this)">🛒 Tiếp Tế Mạng</div>
+                    <div class="nav-item" onclick="switchTab('profile-tab', this)">👤 Trang Cá Nhân</div>
+                </div>
+            </div>
+            <div class="sidebar-footer">Hardcore Survival Engine v2.0</div>
+        </div>
+
+        <div class="content-wrapper">
+            <div class="top-bar">
+                <div class="stat-badge level-badge">MÀN HIỆN TẠI: <span id="val-current-level">1</span>/100</div>
+                <div class="stat-badge exp">⚡ <span id="val-exp">0</span> KN</div>
+                <div class="stat-badge coin">💎 <span id="val-coin">100</span></div>
+                <div class="stat-badge heart">❤️ MẠNG CÒN LẠI: <span id="val-heart">3</span>/3</div>
+                <div class="user-profile" id="userDisplay">Chưa Đăng Nhập</div>
+            </div>
+
+            <div class="main-content">
+                <div id="study-tab" class="tab-panel active">
+                    <div class="learning-grid">
+                        <div class="roadmap-container-outer">
+                            <div class="roadmap-timeline" id="roadmapMatrixContainer"></div>
+                        </div>
+                        <div class="workspace-card">
+                            <div class="system-timer-status">
+                                <div>
+                                    <span class="timer-title">XUNG NHỊP MÁY TRẠM:</span>
+                                    <span id="lbl-timer-type">Đang thiết lập...</span>
+                                </div>
+                                <div class="timer-display" id="countdownClock">--s</div>
+                            </div>
+                            <div id="exercise-workspace-area"></div>
+                            <div class="navigation-controls">
+                                <button class="ctrl-btn" onclick="verifyActiveNodeTask()">NỘP ĐÁP ÁN (TIẾN MÀN)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="shop-tab" class="tab-panel">
+                    <h2>CỬA HÀNG BẢO HIỂM SINH MỆNH</h2>
+                    <div class="grid-panel">
+                        <div class="item-card">
+                            <div>
+                                <h4 class="item-title">❤️ Hồi Toàn Bộ 3 Mạng (Chỉ dùng khi chưa chết hẳn)</h4>
+                                <p class="item-desc">Mua khẩn cấp để nạp lại đầy 3 mạng cho màn hiện tại, tránh bị reset về Màn 1.</p>
+                            </div>
+                            <button class="buy-btn" onclick="buyCyberHeart(80)">Nạp Lại 80 💎</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="profile-tab" class="tab-panel">
+                    <h2>HỒ SƠ ĐẶC VỤ NEXUS</h2>
+                    <div class="profile-container" style="background: rgba(22, 25, 43, 0.8); border: 1px solid rgba(0, 242, 254, 0.2); padding: 30px; border-radius: 12px; max-width: 600px; margin-top: 20px;">
+                        <div class="profile-header" style="display: flex; align-items: center; margin-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px;">
+                            <div class="profile-avatar" style="width: 70px; height: 70px; background: linear-gradient(45deg, #00f2fe, #9b51e0); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; color: white; font-weight: bold; margin-right: 20px;" id="profileAvatarLetter">
+                                U
+                            </div>
+                            <div>
+                                <h3 id="profileUsername" style="margin: 0; color: #fff; font-size: 24px;">Đặc Vụ</h3>
+                                <p style="margin: 5px 0 0 0; color: #00f2fe; font-size: 14px;">Trạng thái: Đang kết nối Ma Trận</p>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-stats-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
+                            <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+                                <span style="color: #a0aec0; font-size: 13px; display: block;">MÀN HOÀN THÀNH</span>
+                                <strong id="profileLevel" style="color: #fff; font-size: 20px;">1/100</strong>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+                                <span style="color: #a0aec0; font-size: 13px; display: block;">TÀI SẢN TÍCH LŨY</span>
+                                <strong id="profileCoin" style="color: #ffd700; font-size: 20px;">100 💎</strong>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+                                <span style="color: #a0aec0; font-size: 13px; display: block;">KINH NGHIỆM (EXP)</span>
+                                <strong id="profileExp" style="color: #9b51e0; font-size: 20px;">0 KN</strong>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+                                <span style="color: #a0aec0; font-size: 13px; display: block;">CHỈ SỐ SINH MỆNH</span>
+                                <strong id="profileHeart" style="color: #ff4757; font-size: 20px;">3/3 ❤️</strong>
+                            </div>
+                        </div>
+
+                        <button onclick="logoutSystem()" style="width: 100%; background: linear-gradient(135deg, #ff4757, #ff6b81); color: white; border: none; padding: 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; letter-spacing: 1px; transition: 0.3s;">
+                            🛑 NGẮT KẾT NỐI (THOÁT GAME)
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="auth-screen-layout" class="auth-screen">
+        <div class="auth-box">
+            <h2 id="auth-title">ĐĂNG NHẬP MA TRẬN</h2>
+            <p class="auth-subtitle">Chế độ sinh tồn IELTS Hardcore Mode</p>
+            
+            <input type="text" id="authUsername" class="input-element" placeholder="Tài khoản...">
+            <input type="password" id="authPassword" class="input-element" placeholder="Mật mã...">
+            
+            <button id="mainAuthBtn" class="action-button" onclick="handleLoginSubmit()">ĐĂNG NHẬP ĐẶC VỤ</button>
+            
+            <div class="auth-toggle-link" id="authToggleText">
+                Chưa có tài khoản đặc vụ? <span onclick="toggleAuthMode(true)">Đăng ký ngay</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
